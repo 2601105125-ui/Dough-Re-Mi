@@ -1,0 +1,1853 @@
+/* =========================================================
+   DOUGH-RE-MI
+   SOFT PIXEL BAKERY
+   MINECRAFT-INSPIRED VISUAL STYLE
+========================================================= */
+
+/* =========================================================
+   COLOR PALETTE
+========================================================= */
+
+:root {
+
+    --cream:
+        #FAF8F1;
+
+    --cream-light:
+        #FAEBB2;
+
+    --cream-dark:
+        #E6BB74;
+
+    /* very pale yellow */
+    --yellow:
+        #FAEBB2;
+
+    --yellow-soft:
+        #FAF8F1;
+
+    /* bread */
+    --bread:
+        #C68A3E;
+
+    --bread-dark:
+        #8A9A5B;
+
+    --bread-light:
+        #E6BB74;
+
+    /* warm brown */
+    --brown:
+        #C68A3E;
+
+    --brown-dark:
+        #5E482F;
+
+    /* retro brown */
+    --retro:
+        #8A9A5B;
+
+    /* soft grass */
+    --grass:
+        #8A9A5B;
+
+    --grass-dark:
+        #687746;
+
+    /* soft sky */
+    --sky:
+        #FAEBB2;
+
+    /* stone */
+    --stone:
+        #E6BB74;
+
+    --white:
+        #FAF8F1;
+
+    --shadow:
+        rgba(87, 59, 43, 0.18);
+
+}
+
+/* =========================================================
+   GENERAL RESET
+========================================================= */
+
+* {
+
+    box-sizing:
+        border-box;
+
+    margin:
+        0;
+
+    padding:
+        0;
+
+}
+
+html {
+
+    scroll-behavior:
+        smooth;
+
+}
+
+body {
+
+    background:
+        var(--cream);
+
+    color:
+        var(--brown-dark);
+
+    font-family:
+        "Playfair Display",
+        Georgia,
+        serif;
+
+    font-size:
+        17px;
+
+    line-height:
+        1.7;
+
+}
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.navbar {
+
+    position:
+        sticky;
+
+    top:
+        0;
+
+    z-index:
+        1000;
+
+    min-height:
+        86px;
+
+    padding:
+        14px 5%;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    gap:
+        25px;
+
+    background:
+        rgba(250, 248, 241, 0.96);
+
+    border-bottom:
+        4px solid var(--brown);
+
+    box-shadow:
+        0 5px 0 var(--shadow);
+
+}
+
+/* brand */
+
+.brand {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        13px;
+
+}
+
+.pixel-logo {
+
+    width:
+        52px;
+
+    height:
+        52px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    background:
+        var(--yellow);
+
+    border:
+        4px solid var(--brown);
+
+    box-shadow:
+        5px 5px 0 var(--brown);
+
+}
+
+.logo-bread {
+
+    font-size:
+        26px;
+
+}
+
+.brand-name {
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    color:
+        var(--brown-dark);
+
+    font-family:
+        "Press Start 2P",
+        monospace;
+
+    font-size:
+        11px;
+
+    line-height:
+        1.6;
+
+}
+
+/* navigation */
+
+.nav-links a {
+    font-family: "Press Start 2P", cursive;
+    font-size: 13px;
+    font-weight: normal;
+    text-decoration: none;
+    color: #5a3d2b;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.nav-links a {
+
+    color:
+        var(--brown-dark);
+
+    text-decoration:
+        none;
+
+    font-family:
+        "Fraunces",
+        serif;
+
+    font-size:
+        16px;
+
+    font-weight:
+        700;
+
+    padding:
+        9px 14px;
+
+    border:
+        3px solid transparent;
+
+    transition:
+        0.2s ease;
+
+}
+
+.nav-links a:hover {
+
+    background:
+        var(--yellow);
+
+    border-color:
+        var(--brown);
+
+    transform:
+        translateY(-2px);
+
+}
+
+/* =========================================================
+   PIXEL BUTTONS
+========================================================= */
+
+.pixel-button {
+
+    display:
+        inline-block;
+
+    padding:
+        13px 20px;
+
+    background:
+        var(--bread);
+
+    color:
+        var(--white);
+
+    text-decoration:
+        none;
+
+    border:
+        4px solid var(--brown);
+
+    box-shadow:
+        5px 5px 0 var(--brown);
+
+    font-family:
+        "Press Start 2P",
+        monospace;
+
+    font-size:
+        10px;
+
+    line-height:
+        1.5;
+
+    cursor:
+        pointer;
+
+    transition:
+        0.15s ease;
+
+}
+
+.pixel-button:hover {
+
+    transform:
+        translate(3px, 3px);
+
+    box-shadow:
+        2px 2px 0 var(--brown);
+
+}
+
+.pixel-button:active {
+
+    transform:
+        translate(5px, 5px);
+
+    box-shadow:
+        none;
+
+}
+
+.small-button {
+
+    padding:
+        11px 15px;
+
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+
+    position:
+        relative;
+
+    min-height:
+        760px;
+
+    overflow:
+        hidden;
+
+    background:
+        linear-gradient(
+            180deg,
+            #FFFDF7 0%,
+            #FFF3D5 58%,
+            #E9E7CB 100%
+        );
+
+    border-bottom:
+        5px solid var(--brown);
+
+}
+
+/* pixel sky patches */
+
+.hero::before {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    top:
+        130px;
+
+    left:
+        0;
+
+    width:
+        100%;
+
+    height:
+        300px;
+
+    background:
+        rgba(213, 235, 235, 0.55);
+
+    clip-path:
+        polygon(
+            0 10%,
+            10% 10%,
+            10% 0,
+            20% 0,
+            20% 8%,
+            35% 8%,
+            35% 0,
+            48% 0,
+            48% 10%,
+            65% 10%,
+            65% 0,
+            78% 0,
+            78% 9%,
+            90% 9%,
+            90% 0,
+            100% 0,
+            100% 100%,
+            0 100%
+        );
+
+    opacity:
+        0.5;
+
+}
+
+/* sun */
+
+.sun {
+
+    position:
+        absolute;
+
+    top:
+        115px;
+
+    right:
+        8%;
+
+    width:
+        70px;
+
+    height:
+        70px;
+
+    background:
+        var(--yellow);
+
+    border:
+        5px solid var(--brown);
+
+    box-shadow:
+        7px 7px 0 var(--shadow);
+
+}
+
+/* clouds */
+
+.cloud {
+
+    position:
+        absolute;
+
+    width:
+        110px;
+
+    height:
+        30px;
+
+    background:
+        var(--white);
+
+    border:
+        4px solid #9BAAA2;
+
+    box-shadow:
+        7px 7px 0 rgba(87,59,43,.10);
+
+    z-index:
+        2;
+
+}
+
+.cloud::before {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    width:
+        35px;
+
+    height:
+        25px;
+
+    left:
+        15px;
+
+    top:
+        -23px;
+
+    background:
+        var(--white);
+
+    border-top:
+        4px solid #9BAAA2;
+
+    border-left:
+        4px solid #9BAAA2;
+
+}
+
+.cloud::after {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    width:
+        30px;
+
+    height:
+        22px;
+
+    right:
+        15px;
+
+    top:
+        -18px;
+
+    background:
+        var(--white);
+
+    border-top:
+        4px solid #9BAAA2;
+
+    border-right:
+        4px solid #9BAAA2;
+
+}
+
+.cloud-1 {
+
+    top:
+        180px;
+
+    left:
+        6%;
+
+}
+
+.cloud-2 {
+
+    top:
+        300px;
+
+    right:
+        4%;
+
+    transform:
+        scale(.7);
+
+}
+
+/* hero content */
+
+.hero-content {
+
+    position:
+        relative;
+
+    z-index:
+        5;
+
+    max-width:
+        1250px;
+
+    min-height:
+        700px;
+
+    margin:
+        auto;
+
+    padding:
+        100px 5% 80px;
+
+    display:
+        grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    align-items:
+        center;
+
+    gap:
+        40px;
+
+}
+
+/* hero text */
+
+.hero-text {
+
+    max-width:
+        580px;
+
+}
+
+.tiny-label {
+
+    display:
+        inline-block;
+
+    margin-bottom:
+        20px;
+
+    padding:
+        7px 11px;
+
+    background:
+        var(--yellow);
+
+    border:
+        3px solid var(--brown);
+
+    font-family:
+        "Press Start 2P",
+        monospace;
+
+    font-size:
+        9px;
+
+    letter-spacing:
+        1px;
+
+}
+
+.hero h1 {
+
+    font-family:
+        "Fraunces",
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(48px, 6vw, 82px);
+
+    line-height:
+        .95;
+
+    font-weight:
+        800;
+
+    color:
+        var(--brown-dark);
+
+    text-shadow:
+        3px 3px 0 #E6C993;
+
+    margin-bottom:
+        25px;
+
+}
+
+.hero-text p {
+
+    max-width:
+        520px;
+
+    font-size:
+        20px;
+
+    color:
+        var(--retro);
+
+    margin-bottom:
+        30px;
+
+}
+
+.hero-buttons {
+
+    display:
+        flex;
+
+    flex-wrap:
+        wrap;
+
+    gap:
+        18px;
+
+}
+
+.secondary-button {
+
+    background:
+        var(--yellow);
+
+    color:
+        var(--brown-dark);
+
+}
+
+/* =========================================================
+   SCROLL INDICATOR
+========================================================= */
+
+.scroll-indicator {
+
+    position:
+        absolute;
+
+    bottom:
+        25px;
+
+    left:
+        50%;
+
+    transform:
+        translateX(-50%);
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    align-items:
+        center;
+
+    font-family:
+        "Press Start 2P",
+        monospace;
+
+    font-size:
+        8px;
+
+    color:
+        var(--brown);
+
+}
+
+.scroll-arrow {
+
+    font-size:
+        20px;
+
+    animation:
+        bounce 1.5s infinite;
+
+}
+
+@keyframes bounce {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(6px);
+    }
+
+}
+
+
+/* =========================================================
+   SIGN IN
+========================================================= */
+
+.signin-section {
+
+    min-height:
+        650px;
+
+    padding:
+        100px 20px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    background:
+        var(--cream-light);
+
+}
+
+.signin-card {
+
+    width:
+        min(470px, 100%);
+
+    padding:
+        45px;
+
+    text-align:
+        center;
+
+    background:
+        #F3E5C8;
+
+    border:
+        5px solid var(--brown);
+
+    box-shadow:
+        10px 10px 0 var(--brown);
+
+}
+
+.pixel-bread-small {
+
+    font-size:
+        45px;
+
+    margin-bottom:
+        15px;
+
+}
+
+.signin-card h2 {
+
+    margin:
+        15px 0 8px;
+
+    font-family:
+        "Fraunces",
+        serif;
+
+    font-size:
+        43px;
+
+}
+
+.signin-card > p {
+
+    color:
+        var(--retro);
+
+    margin-bottom:
+        30px;
+
+}
+
+.signin-card form {
+
+    text-align:
+        left;
+
+}
+
+.signin-card label {
+
+    display:
+        block;
+
+    margin:
+        15px 0 7px;
+
+    font-family:
+        "Press Start 2P",
+        monospace;
+
+    font-size:
+        8px;
+
+}
+
+.signin-card input {
+
+    width:
+        100%;
+
+    padding:
+        14px;
+
+    background:
+        var(--cream-light);
+
+    border:
+        3px solid var(--brown);
+
+    outline:
+        none;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size:
+        16px;
+
+    color:
+        var(--brown-dark);
+
+}
+
+.signin-card input:focus {
+
+    border-color:
+        var(--bread-dark);
+
+    background:
+        #FFFBEA;
+
+}
+
+.sign-button {
+
+    width:
+        100%;
+
+    margin-top:
+        25px;
+
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer {
+
+    padding:
+        45px 6% 30px;
+
+    background:
+        var(--brown-dark);
+
+    color:
+        var(--cream-light);
+
+    border-top:
+        6px solid var(--brown);
+
+}
+
+.footer-brand {
+
+    max-width:
+        1150px;
+
+    margin:
+        auto;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        20px;
+
+}
+
+.footer-logo {
+
+    width:
+        55px;
+
+    height:
+        55px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    background:
+        var(--yellow);
+
+    border:
+        4px solid var(--cream-light);
+
+    font-size:
+        25px;
+
+}
+
+.footer-brand h3 {
+
+    font-family:
+        "Press Start 2P",
+        monospace;
+
+    font-size:
+        10px;
+
+    margin-bottom:
+        7px;
+
+}
+
+.footer-brand p {
+
+    font-size:
+        14px;
+
+    color:
+        #E7DCC8;
+
+}
+
+.footer-links {
+
+    max-width:
+        1150px;
+
+    margin:
+        35px auto 25px;
+
+    display:
+        flex;
+
+    flex-wrap:
+        wrap;
+
+    gap:
+        20px;
+
+}
+
+.footer-links a {
+
+    color:
+        var(--cream-light);
+
+    text-decoration:
+        none;
+
+    font-family:
+        "Fraunces",
+        serif;
+
+    font-weight:
+        700;
+
+}
+
+.footer-links a:hover {
+
+    color:
+        var(--yellow);
+
+}
+
+.copyright {
+
+    max-width:
+        1150px;
+
+    margin:
+        auto;
+
+    padding-top:
+        20px;
+
+    border-top:
+        2px solid rgba(255,255,255,.2);
+
+    font-size:
+        13px;
+
+    color:
+        #D9CFBD;
+
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 1050px) {
+
+    .nav-links {
+
+        gap:
+            2px;
+
+    }
+
+    .nav-links a {
+
+        padding:
+            8px;
+
+        font-size:
+            14px;
+
+    }
+
+    .hero-content {
+
+        grid-template-columns:
+            1fr;
+
+        text-align:
+            center;
+
+    }
+
+    .hero-text {
+
+        max-width:
+            700px;
+
+        margin:
+            auto;
+
+    }
+
+    .hero-text p {
+
+        margin-left:
+            auto;
+
+        margin-right:
+            auto;
+
+    }
+
+    .hero-buttons {
+
+        justify-content:
+            center;
+
+    }
+
+    .bakery-area {
+
+        min-height:
+            450px;
+
+    }
+
+    .about-grid {
+
+        grid-template-columns:
+            1fr 1fr;
+
+    }
+
+    .menu-grid {
+
+        grid-template-columns:
+            1fr 1fr;
+
+    }
+
+    .contact-grid {
+
+        grid-template-columns:
+            1fr 1fr;
+
+    }
+
+}
+
+@media (max-width: 760px) {
+
+    body {
+
+        font-size:
+            16px;
+
+    }
+
+    .navbar {
+
+        position:
+            relative;
+
+        flex-wrap:
+            wrap;
+
+        justify-content:
+            center;
+
+    }
+
+    .brand {
+
+        width:
+            100%;
+
+        justify-content:
+            center;
+
+    }
+
+    .nav-links {
+
+        width:
+            100%;
+
+        justify-content:
+            center;
+
+        flex-wrap:
+            wrap;
+
+    }
+
+    .nav-links a {
+
+        font-size:
+            14px;
+
+    }
+
+    .small-button {
+
+        display:
+            none;
+
+    }
+
+    .hero {
+
+        min-height:
+            850px;
+
+    }
+
+    .hero-content {
+
+        padding-top:
+            70px;
+
+    }
+
+    .hero h1 {
+
+        font-size:
+            48px;
+
+    }
+
+    .hero-text p {
+
+        font-size:
+            17px;
+
+    }
+
+    .pixel-bakery {
+
+        transform:
+            scale(.78);
+
+    }
+
+    .bakery-area {
+
+        min-height:
+            390px;
+
+    }
+
+    .section {
+
+        padding:
+            80px 5%;
+
+    }
+
+    .about-grid,
+    .menu-grid,
+    .contact-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+    .ordering-wrapper {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+    .contact-grid {
+
+        gap:
+            25px;
+
+    }
+
+    .signin-card {
+
+        padding:
+            30px 22px;
+
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .brand-name {
+
+        font-size:
+            8px;
+
+    }
+
+    .nav-links a {
+
+        font-size:
+            12px;
+
+        padding:
+            6px;
+
+    }
+
+    .hero {
+
+        min-height:
+            790px;
+
+    }
+
+    .hero h1 {
+
+        font-size:
+            39px;
+
+    }
+
+    .hero-buttons {
+
+        flex-direction:
+            column;
+
+        align-items:
+            center;
+
+    }
+
+    .hero-buttons .pixel-button {
+
+        width:
+            100%;
+
+        text-align:
+            center;
+
+    }
+
+    .pixel-bakery {
+
+        transform:
+            scale(.62);
+
+        transform-origin:
+            center;
+
+    }
+
+    .bakery-area {
+
+        min-height:
+            330px;
+
+    }
+
+    .section-heading h2 {
+
+        font-size:
+            38px;
+
+    }
+
+    .cart-box {
+
+        padding:
+            18px;
+
+    }
+
+    .cart-top {
+
+        font-size:
+            7px;
+
+    }
+
+    .footer-brand {
+
+        align-items:
+            flex-start;
+
+    }
+
+}
+
+.main-logo {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 50%;
+    image-rendering: pixelated;
+    display: block;
+}
+
+
+/* =========================================================
+   FOOTER LOGO + SIGN-IN-LOCKED ORDER BUTTON
+========================================================= */
+
+.footer .logo {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: var(--yellow);
+    border: 3px solid var(--cream-light);
+    border-radius: 50%;
+}
+
+.footer .logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.cart-button.is-locked {
+    opacity: 0.58;
+    cursor: not-allowed;
+    filter: grayscale(0.2);
+}
+
+.cart-button.is-locked:hover,
+.cart-button.is-locked:active {
+    transform: none;
+    box-shadow: 5px 5px 0 var(--brown);
+}
+
+
+
+/* Center the footer navigation links consistently with the main page. */
+.footer-links {
+    width: 100%;
+    max-width: 1150px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+
+
+/* User-supplied animated sign-in background. Keep ror.gif beside signin.html. */
+.signin-section {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--cream-light);
+    background-image: linear-gradient(rgba(250, 248, 241, 0.28), rgba(250, 248, 241, 0.38)), url("./ror.gif");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.signin-card { position: relative; z-index: 1; background: rgba(243, 229, 200, 0.94); backdrop-filter: blur(2px); }
+@media (max-width: 600px) {
+    .signin-section { min-height: calc(100vh - 80px); padding: 64px 16px; background-position: center; }
+    .signin-card { padding: 30px 22px; }
+}
+
+
+/* Consistent typography and requested Dough-Re-Mi palette */
+:root {
+  --cream: #FAF8F1; --cream-light: #FAEBB2; --cream-dark: #E6BB74;
+  --yellow: #FAEBB2; --yellow-soft: #FAF8F1; --bread: #C68A3E;
+  --bread-dark: #8A9A5B; --bread-light: #E6BB74; --brown: #C68A3E;
+  --brown-dark: #5E482F; --retro: #8A9A5B; --grass: #8A9A5B;
+  --grass-dark: #687746; --sky: #FAEBB2; --stone: #E6BB74; --white: #FAF8F1;
+}
+body { font-family: "Playfair Display", Georgia, serif; }
+h1, h2, h3, h4, h5, h6 { font-family: "Fraunces", Georgia, serif; }
+
+
+/* Final shared Dough-Re-Mi theme: same palette and typography as index.html */
+:root {
+  --cream: #FAF8F1;
+  --cream-light: #FAEBB2;
+  --cream-dark: #E6BB74;
+  --yellow: #FAEBB2;
+  --yellow-soft: #FAF8F1;
+  --bread: #C68A3E;
+  --bread-dark: #8A9A5B;
+  --bread-light: #E6BB74;
+  --retro: #8A9A5B;
+  --grass: #8A9A5B;
+}
+body { font-family: "Playfair Display", Georgia, serif; }
+h1, h2, h3, h4, h5, h6 { font-family: "Fraunces", Georgia, serif; }
+.footer-links { justify-content: center; align-items: center; gap: clamp(16px, 3vw, 34px); }
+.footer-about-link { display: inline-flex; align-items: center; gap: 10px; }
+.footer-logo { width: 42px; height: 42px; min-width: 42px; overflow: hidden; border-radius: 50%; display: inline-grid; place-items: center; }
+.footer-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+/* Keep the requested animated background file name unchanged. */
+.signin-section { background-image: linear-gradient(rgba(250,248,241,.25), rgba(250,248,241,.35)), url("./ror.gif"); background-position: center; background-repeat: no-repeat; background-size: cover; }
+
+
+/* =========================================================
+   SHARED FOOTER + BROWN BUTTON SHADOWS (INDEX AND SIGN-IN)
+========================================================= */
+.footer {
+    padding: 45px 6% 30px;
+    background: var(--brown-dark);
+    color: var(--cream-light);
+    border-top: 6px solid var(--brown);
+}
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px 26px;
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto 25px;
+    text-align: center;
+}
+.footer-links a {
+    color: var(--cream-light);
+    text-decoration: none;
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 700;
+}
+.footer-links a:hover { color: var(--yellow); }
+.footer-about-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.footer-logo {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    display: inline-grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--yellow);
+    border: 3px solid var(--cream-light);
+    box-sizing: border-box;
+}
+.footer-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+.copyright {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding-top: 20px;
+    border-top: 2px solid rgba(255,255,255,.2);
+    color: #D9CFBD;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Ensure FAQ and Help popup icons remain crisp, centered, and visible. */
+#faqPopup .contact-popup-icon,
+#helpPopup .contact-popup-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 18px;
+    display: grid;
+    place-items: center;
+    overflow: visible;
+    background: var(--cream-light);
+    border: 3px solid var(--brown);
+    box-shadow: 4px 4px 0 #5E482F;
+}
+#faqPopup .contact-popup-icon img,
+#helpPopup .contact-popup-icon img {
+    display: block !important;
+    width: 44px !important;
+    height: 44px !important;
+    max-width: none;
+    opacity: 1 !important;
+    visibility: visible !important;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+#faqPopup .contact-popup-icon img {
+    filter: invert(54%) sepia(43%) saturate(733%) hue-rotate(350deg) brightness(88%);
+}
+#helpPopup .contact-popup-icon img {
+    filter: invert(57%) sepia(22%) saturate(712%) hue-rotate(35deg) brightness(90%);
+}
+
+@media (max-width: 480px) {
+    .footer { padding: 35px 5% 24px; }
+    .footer-links { gap: 16px 20px; }
+    .footer-about-link { gap: 8px; }
+    .footer-logo { width: 40px; height: 40px; flex-basis: 40px; }
+    .copyright { line-height: 1.7; }
+}
+
+/* Requested animated sign-in background. Place ror.gif beside signin.html and signin.css. */
+.signin-section {
+    background-color: var(--cream-light);
+    background-image: linear-gradient(rgba(250,248,241,.25), rgba(250,248,241,.35)), url("./ror.gif");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+/* =========================================================
+   COHESIVE BUTTON COLOR SYSTEM
+   Matches the main page while preserving pixel borders,
+   offset shadows, hover movement, and pressed states.
+========================================================= */
+:root {
+    --button-primary: #687746;
+    --button-primary-hover: #58683B;
+    --button-text: #FAF8F1;
+    --button-outline: #5E482F;
+    --button-shadow: #C68A3E;
+    --button-secondary: #FAEBB2;
+    --button-secondary-hover: #E6BB74;
+    --button-secondary-text: #5E482F;
+}
+
+.pixel-button {
+    background: var(--button-primary);
+    color: var(--button-text);
+    border-color: var(--button-outline);
+    box-shadow: 5px 5px 0 var(--button-shadow);
+}
+.pixel-button:hover {
+    background: var(--button-primary-hover);
+    color: var(--button-text);
+    border-color: var(--button-outline);
+    box-shadow: 2px 2px 0 var(--button-shadow);
+}
+.pixel-button:active {
+    background: var(--button-primary-hover);
+    color: var(--button-text);
+    box-shadow: none;
+}
+.pixel-button.secondary-button {
+    background: var(--button-secondary);
+    color: var(--button-secondary-text);
+    border-color: var(--button-outline);
+    box-shadow: 5px 5px 0 var(--button-shadow);
+}
+.pixel-button.secondary-button:hover,
+.pixel-button.secondary-button:focus-visible {
+    background: var(--button-secondary-hover);
+    color: var(--button-secondary-text);
+    box-shadow: 2px 2px 0 var(--button-shadow);
+}
+.pixel-button:focus-visible {
+    outline: 3px dashed var(--button-primary-hover);
+    outline-offset: 4px;
+}
+
+
+/* =========================================================
+   REFINED DOUGH-RE-MI PALETTE — SOFT BUTTER + WARM SAGE
+   Button color tokens are intentionally preserved exactly.
+========================================================= */
+:root {
+    --cream: #FBF8F0;
+    --cream-light: #F3EBD8;
+    --cream-dark: #DCC99F;
+    --yellow: #F3EBD8;
+    --yellow-soft: #FBF8F0;
+    --bread: #C68A3E;
+    --bread-dark: #71805B;
+    --bread-light: #DCC99F;
+    --brown: #C68A3E;
+    --brown-dark: #5E482F;
+    --retro: #71805B;
+    --grass: #8A9A5B;
+    --grass-dark: #687746;
+    --sky: #EEF0E4;
+    --stone: #DCC99F;
+    --white: #FBF8F0;
+    --shadow: rgba(79, 63, 42, 0.15);
+}
+
+/* Preserve the established button palette while softening non-button yellows. */
+.pixel-button, .pixel-button:hover, .pixel-button:active,
+.pixel-button.secondary-button, .pixel-button.secondary-button:hover,
+.menu-tab, .menu-tab:hover, .menu-tab.active,
+.menu-tab[aria-selected="true"], .menu-tab.active:hover,
+.menu-tab[aria-selected="true"]:hover, .discount-select.selected,
+.discount-select[aria-pressed="true"], .popup-close, .popup-close:hover,
+.popup-close:focus-visible, .logout-option, .logout-option:hover,
+.logout-option:focus-visible, .chef-page-dot, .chef-page-dot.active,
+.chef-page-dot:hover {
+    border-color: var(--button-outline);
+}
+.menu-tab:not(.active):not([aria-selected="true"]),
+.popup-close, .chef-page-dot {
+    background-color: var(--button-secondary);
+    color: var(--button-secondary-text);
+}
+
+/* Sign-in surfaces and shared theme colors. */
+body { background-color: var(--cream); color: var(--brown-dark); }
+.navbar { background: rgba(251, 248, 240, 0.97); }
+.signin-section { background-color: var(--cream); }
+.signin-card, .popup-content, .modal-content {
+    background-color: var(--white);
+}
+input, select, textarea { background-color: #FFFDF8; color: var(--brown-dark); }
+input::placeholder, textarea::placeholder { color: #897B66; opacity: 1; }
+hr { border-color: var(--cream-dark); }
+
+/* =========================================================
+   MOBILE + TABLET RESPONSIVENESS
+========================================================= */
+html { scroll-padding-top: 18px; }
+img, video { max-width: 100%; }
+button, input, select, textarea { max-width: 100%; }
+
+@media (max-width: 1050px) {
+    .navbar { gap: 14px; padding-left: 3%; padding-right: 3%; }
+    .nav-links { flex-wrap: wrap; row-gap: 7px; }
+    .brand { max-width: 100%; }
+    .signin-section { min-height: calc(100vh - 150px); padding: 48px 4%; }
+    .signin-card { width: min(100%, 520px); }
+}
+
+@media (max-width: 760px) {
+    body { font-size: 16px; overflow-x: hidden; }
+    .navbar { position: relative; min-height: 0; width: 100%; flex-direction: column; align-items: center; gap: 12px; padding: 13px 4%; }
+    .brand { position: static; width: 100%; justify-content: center; }
+    .nav-links { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 9px; }
+    .nav-links a:not(.pixel-button) { padding: 7px 9px; font-size: 13px; }
+    .navbar > .pixel-button, .navbar .small-button { align-self: center; }
+    .signin-section { min-height: auto; padding: 38px 5%; }
+    .signin-card { width: 100%; max-width: 500px; padding: clamp(20px, 5vw, 34px); }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    .footer { padding: 34px 5% 24px; }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 20px; }
+    .footer-links a { font-size: 13px; }
+    .popup, .modal, .contact-popup, .chef-popup { padding: 12px; }
+    .popup-content, .modal-content, .contact-popup-content, .chef-popup-content { width: min(100%, 560px); max-width: 100%; max-height: 88vh; overflow-y: auto; }
+    .popup-close { max-width: 100%; }
+
+}
+
+@media (max-width: 480px) {
+    .brand-name { font-size: 8px; }
+    .nav-links { gap: 4px 6px; }
+    .nav-links a:not(.pixel-button) { font-size: 11px; padding: 6px 7px; }
+    .pixel-button { white-space: normal; text-align: center; max-width: 100%; }
+
+
+
+
+
+
+
+
+
+
+
+    .footer-links { gap: 12px 16px; }
+    .footer-about-link { gap: 7px; }
+    .footer-logo { width: 36px; height: 36px; flex-basis: 36px; }
+    .copyright { font-size: 11px; }
+    .popup-content, .modal-content, .contact-popup-content, .chef-popup-content { padding: 18px 14px; }
+
+}
+
+@media (max-width: 360px) {
+    .nav-links a:not(.pixel-button) { font-size: 10px; padding: 5px; }
+    .brand img, .main-logo { max-width: 150px; height: auto; }
+
+}
+
+@media (max-width: 760px) { .signin-section { min-height: auto; padding: 36px 5%; } .signin-card { width: 100%; max-width: 500px; } .signin-card form { width: 100%; } .signin-card input { width: 100%; min-width: 0; } .footer-links { flex-wrap: wrap; } }
+@media (max-width: 480px) { .signin-section { padding: 26px 4%; } .signin-card { padding: 22px 17px; } .signin-card h2 { font-size: clamp(22px, 7vw, 30px); } .signin-card p { font-size: 14px; } .sign-button { width: 100%; } .footer-links a { font-size: 11px; } }
+
+
+/* =====================================================
+   USER-REQUESTED SIGN-IN GIF BACKGROUND
+   Place ror.gif in the same folder as signin.html/signin.css.
+   ===================================================== */
+.signin-section {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--cream, #FBF8F0);
+    background-image: linear-gradient(rgba(250, 248, 241, 0.22), rgba(250, 248, 241, 0.32)), url("./ror.gif");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: scroll;
+}
+.signin-card { position: relative; z-index: 1; }
+@media (max-width: 760px) {
+    .signin-section { background-position: center center; background-size: cover; background-attachment: scroll; }
+}

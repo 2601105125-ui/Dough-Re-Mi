@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dough-Re-Mi | Pixel Bakery</title>
+    <!-- Favicon (icon sa browser tab) -->
+    <link rel="icon" type="image/png" href="logo2.png">
+    <!-- Cozy bakery fonts from the project concept -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Playfair+Display:wght@400;500;600;700&family=Press+Start+2P&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="signin.css">
+    
+</head>
+
+<body>
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
+<header class="navbar">
+
+    <div class="brand">
+
+        <img src="logo.png" alt="Dough-Re-Mi Logo" class="main-logo">
+
+    </div>
+
+   
+    <a href="index.html" class="pixel-button small-button">
+        BACK
+    </a>
+
+</header>
+
+
+<!-- =====================================================
+     SIGN IN
+===================================================== -->
+
+<section id="signin" class="signin-section" aria-label="Sign in to Dough-Re-Mi">
+
+    <div class="signin-card">
+
+        <div class="pixel-bread-small">
+            🍞
+        </div>
+
+        <span class="pixel-tag">
+            WELCOME BACK
+        </span>
+
+        <h2>
+            Sign In
+        </h2>
+
+        <p>
+            Enter your details to continue ordering.
+        </p>
+
+        <form id="signInForm">
+
+            <label for="username">
+                USERNAME
+            </label>
+
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter your username"
+                autocomplete="username"
+                required
+            >
+
+            <label for="email">
+                EMAIL
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="password">
+                PASSWORD
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                autocomplete="current-password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit" class="pixel-button sign-button">
+                SIGN IN
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+    <div class="footer-links">
+        <a href="index.html#about" class="footer-about-link">
+            <span class="footer-logo" aria-hidden="true"><img src="logo.png" alt=""></span>
+            <span>About Us</span>
+        </a>
+        <a href="index.html#menu">Menu</a>
+        <a href="index.html#ordering">Online Ordering</a>
+        <a href="index.html#contacts">Contact</a>
+    </div>
+    <div class="copyright">© 2026 Dough-re-mi Bakery</div>
+</footer>
+
+
+<!-- =====================================================
+     SMALL JAVASCRIPT
+===================================================== -->
+
+<script>
+/*
+ * Front-end demonstration sign-in:
+ * - Requires a username, valid email format, and password.
+ * - Saves the username and signed-in flag in localStorage.
+ * - Does not store the password or verify credentials against a server.
+ */
+const AUTH_STORAGE_KEY = "doughRemiAuth";
+const signInForm = document.getElementById("signInForm");
+
+signInForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    if (!signInForm.reportValidity()) {
+        return;
+    }
+
+    const username = document.getElementById("username").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (!username || !email || !password) {
+        alert("Please complete all sign-in fields.");
+        return;
+    }
+
+    try {
+        localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify({
+            signedIn: true,
+            username: username,
+            email: email
+        }));
+    } catch (error) {
+        alert("Your browser could not save the sign-in state. Please enable local storage and try again.");
+        return;
+    }
+
+    window.location.href = "index.html";
+});
+</script>
+
+</body>
+</html>
