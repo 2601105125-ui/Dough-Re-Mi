@@ -182,7 +182,7 @@
     </div>
     <div class="promote-grid">
         <article class="promote-card"><img src="https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/pan_de_manila_pandesal.jpg" alt="Fresh Filipino pandesal" loading="lazy"><h3>Classic Pandesal</h3><p>Soft, fluffy, and perfect for any time of day.</p></article>
-        <article class="promote-card"><img src="https://theflavorbells.com/wp-content/uploads/2023/11/soft-ube-cinnamon-rolls-1024x1536.jpg" alt="Ube Cinnamon Roll"><h3>Ube Cinnamon Rolls</h3><p>A comforting swirl with a creamy, cheesy filling.</p></article>
+        <article class="promote-card"><img src="https://www.proofdc.com/wp-content/uploads/media/02/14401697-decadent-ube-cinnamon-rolls-with-cream-cheese-frosting-recipe-proofdc.jpg" alt="Ube cinnamon rolls" loading="lazy"><h3>Ube Cinnamon Rolls</h3><p>A comforting swirl with a creamy, cheesy filling.</p></article>
         <article class="promote-card"><img src="https://bonnibakery.com/wp-content/uploads/2025/08/Fudgy-Brownies2971-1.jpg" alt="Fudgy chocolate brownies" loading="lazy"><h3>Fudgy Brownies</h3><p>Rich chocolate goodness in every bite.</p></article>
         <article class="promote-card"><img src="https://i.etsystatic.com/50800626/r/il/3d0456/6987293300/il_fullxfull.6987293300_qa0s.jpg" alt="Cream puffs filled with vanilla custard" loading="lazy"><h3>Cream Puffs</h3><p>Light pastry shells with smooth vanilla custard.</p></article>
     </div>
@@ -1373,8 +1373,9 @@
         id="musicToggle"
         class="pixel-button small-button music-toggle"
         aria-pressed="false"
-        aria-label="Play background music">
-        ♫ PLAY MUSIC
+        aria-label="Play background music"
+        title="Play background music">
+        <span class="music-icon" aria-hidden="true">▶</span>
     </button>
     <span id="musicStatus" class="music-status" role="status" aria-live="polite"></span>
 </div>
@@ -1517,7 +1518,7 @@ const products = {
             category: "STANDARD PASTRY",
             description: "Soft purple ube-flavored bread filled with creamy, slightly salty cheese.",
             price: 22.00,
-            image: "https://theflavorbells.com/wp-content/uploads/2023/11/soft-ube-cinnamon-rolls-1024x1536.jpg" 
+            image: "https://www.proofdc.com/wp-content/uploads/media/02/14401697-decadent-ube-cinnamon-rolls-with-cream-cheese-frosting-recipe-proofdc.jpg"
         },
         {
             name: "Spanish Bread",
@@ -2232,29 +2233,36 @@ const musicToggle = document.getElementById("musicToggle");
 const musicStatus = document.getElementById("musicStatus");
 let musicGestureHandled = false;
 
-function updateMusicControl(isPlaying) {
-    if (!musicToggle) return;
-    musicToggle.textContent = isPlaying ? "♫ PAUSE MUSIC" : "♫ PLAY MUSIC";
+function updateMusicControl() {
+    if (!musicToggle || !backgroundMusic) return;
+
+    // Reflect the audio element's actual playback state on both pages.
+    const isPlaying = !backgroundMusic.paused && !backgroundMusic.ended;
+    const musicIcon = musicToggle.querySelector(".music-icon");
+    if (musicIcon) musicIcon.textContent = isPlaying ? "♪" : "▶";
+
+    const controlLabel = isPlaying ? "Pause background music" : "Play background music";
     musicToggle.setAttribute("aria-pressed", String(isPlaying));
-    musicToggle.setAttribute("aria-label", isPlaying ? "Pause background music" : "Play background music");
+    musicToggle.setAttribute("aria-label", controlLabel);
+    musicToggle.title = controlLabel;
 }
 
 async function playBackgroundMusic() {
     if (!backgroundMusic) return;
     try {
         await backgroundMusic.play();
-        updateMusicControl(true);
+        updateMusicControl();
         if (musicStatus) musicStatus.textContent = "Background music is playing.";
     } catch (error) {
-        updateMusicControl(false);
-        if (musicStatus) musicStatus.textContent = "Select PLAY MUSIC to start the background music.";
+        updateMusicControl();
+        if (musicStatus) musicStatus.textContent = "Select the music button to start the background music.";
     }
 }
 
 function pauseBackgroundMusic() {
     if (!backgroundMusic) return;
     backgroundMusic.pause();
-    updateMusicControl(false);
+    updateMusicControl();
     if (musicStatus) musicStatus.textContent = "Background music is paused.";
 }
 
@@ -2267,14 +2275,14 @@ if (backgroundMusic && musicToggle) {
         }
     });
 
-    backgroundMusic.addEventListener("play", function () {
-        updateMusicControl(true);
-    });
-    backgroundMusic.addEventListener("pause", function () {
-        updateMusicControl(false);
-    });
+    backgroundMusic.addEventListener("play", updateMusicControl);
+    backgroundMusic.addEventListener("playing", updateMusicControl);
+    backgroundMusic.addEventListener("pause", updateMusicControl);
+    backgroundMusic.addEventListener("ended", updateMusicControl);
+    updateMusicControl();
+
     backgroundMusic.addEventListener("error", function () {
-        updateMusicControl(false);
+        updateMusicControl();
         if (musicStatus) musicStatus.textContent = "Could not load music.mp3. Place the audio file beside index.html.";
     });
 
@@ -2301,4 +2309,3 @@ if (backgroundMusic && musicToggle) {
 </body>
 
 </html>
-
